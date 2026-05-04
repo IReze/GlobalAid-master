@@ -1,0 +1,178 @@
+﻿@page "/Registro"
+@using GlobalAid.Shared.Components
+<Navbar />
+
+<div class="admin-page">
+    <header class="card-header">
+        <h1 class="header-titulo">Administración del Sitio</h1>
+        <p class="header-parrafo">Gestiona usuarios y roles</p>
+    </header>
+
+    <main class="table-card">
+        <div class="table-actions">
+            <h2 class="table-inner-title">Listado de Usuarios</h2>
+            <button type="button" class="btn-anadir" @onclick="AbrirAgregar">
+                Agregar Usuario
+            </button>
+        </div>
+
+        <div class="table-responsive">
+            <table class="main-table">
+                <thead>
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Usuario</th>
+                        <th>Rol</th>
+                        <th>Estado</th>
+                        <th>Último Acceso</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (vw.ListadoUsuarios != null)
+                    {
+                        @foreach (var item in vw.ListadoUsuarios)
+                        {
+                            <tr>
+                                <td>@item.Nombre</td>
+                                <td>@item.Usuario</td>
+                                <td>@item.Rol</td>
+                                <td>
+                                    <span class="estatus-badge estatus-@(item.Estado == "Activo" ? "activo" : "inactivo")">
+                                        @item.Estado
+                                    </span>
+                                </td>
+                                <td>@item.FechaUltAcceso.ToString("dd MMM yyyy, hh:mm tt")</td>
+                                <td>
+                                    <button type="button" class="btn-editar" title="Editar" @onclick="() => AbrirEditar(item)">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                                            <path d="M15.502 1.94a.5.5 0 0 1 0 .706L14.459 3.69l-2-2L13.502.646a.5.5 0 0 1 .707 0l1.293 1.293zm-1.75 2.456-2-2L4.939 9.21a.5.5 0 0 0-.121.196l-.805 2.414a.25.25 0 0 0 .316.316l2.414-.805a.5.5 0 0 0 .196-.12l6.813-6.814z" />
+                                            <path fill-rule="evenodd" d="M1 13.5A1.5 1.5 0 0 0 2.5 15h11a1.5 1.5 0 0 0 1.5-1.5v-6a.5.5 0 0 0-1 0v6a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5v-11a.5.5 0 0 1 .5-.5H9a.5.5 0 0 0 0-1H2.5A1.5 1.5 0 0 0 1 2.5z" />
+                                        </svg>
+                                    </button>
+                                    <button type="button" class="btn-desactivar" title="Desactivar" @onclick="() => AbrirEliminar(item)">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                                            <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16" />
+                                            <path d="M7.002 11a1 1 0 1 1 2 0 1 1 0 0 1-2 0M7.1 4.995a.905.905 0 1 1 1.8 0l-.35 3.507a.552.552 0 0 1-1.1 0z" />
+                                        </svg>
+                                    </button>
+                                </td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+    </main>
+</div>
+
+@* Modal: Agregar usuario *@
+@if (mostrarAgregar)
+{
+    <div class="modal-overlay" @onclick="CerrarTodo">
+        <div class="modal-content" @onclick:stopPropagation="true">
+            <h3>Agregar Nuevo Usuario</h3>
+
+            <div class="modal-body">
+                <label>Nombre:</label>
+                <input type="text" placeholder="Ingresa el nombre" @bind="vw.UsuarioDatos.Nombre" />
+
+                <label>Apellido Paterno</label>
+                <input type="text" placeholder="Ingresa el apellido paterno" @bind="vw.UsuarioDatos.Paterno" />
+
+                <label>Apellido Materno</label>
+                <input type="text" placeholder="Ingresa el apellido materno" @bind="vw.UsuarioDatos.Materno" />
+
+                <label>Usuario:</label>
+                <input type="text" placeholder="Ingresa tu usuario" @bind="vw.UsuarioDatos.Usuario" />
+
+                <label>Contraseña:</label>
+                <input type="password" placeholder="Ingresa tu contraseña" @bind="vw.UsuarioDatos.Contrasena" />
+
+                <label>Rol de Sistema:</label>
+                <select class="rol" @bind="vw.UsuarioDatos.IdRol">
+                    <option value="">Seleccione...</option>
+                    @if (vw.Roles != null)
+                    {
+                        @foreach (var rol in vw.Roles)
+                        {
+                            <option value="@rol.Id">@rol.Nombre</option>
+                        }
+                    }
+                </select>
+            </div>
+
+            <div class="modal-actions">
+                <button type="button" class="btn-cancelar" @onclick="CerrarTodo">Cancelar</button>
+                <button type="button" class="btn-guardar" @onclick="() => vw.AgregarUsuarioCommand.Execute(null)">Guardar</button>
+            </div>
+        </div>
+    </div>
+}
+
+@* Modal: Editar usuario *@
+@if (mostrarEditar)
+{
+    <div class="modal-overlay" @onclick="CerrarTodo">
+        <div class="modal-content" @onclick:stopPropagation="true">
+            <h3>Editar Usuario</h3>
+
+            <div class="modal-body">
+                <label>Nombre:</label>
+                <input type="text" placeholder="Ingresa el nombre" @bind="vw.UsuarioDatos.Nombre" />
+
+                <label>Apellido Paterno</label>
+                <input type="text" placeholder="Ingresa el apellido paterno" @bind="vw.UsuarioDatos.Paterno" />
+
+                <label>Apellido Materno</label>
+                <input type="text" placeholder="Ingresa el apellido materno" @bind="vw.UsuarioDatos.Materno" />
+
+                <label>Usuario:</label>
+                <input type="text" placeholder="Ingresa tu usuario" @bind="vw.UsuarioDatos.Usuario" />
+
+              
+
+                <label>Rol de Sistema:</label>
+                <select class="rol" @bind="vw.UsuarioDatos.IdRol">
+                    <option value="">Seleccione...</option>
+                    @if (vw.Roles != null)
+                    {
+                        @foreach (var rol in vw.Roles)
+                        {
+                            <option value="@rol.Id">@rol.Nombre</option>
+                        }
+                    }
+                </select>
+            </div>
+
+            <div class="modal-actions">
+                <button type="button" class="btn-cancelar" @onclick="CerrarTodo">Cancelar</button>
+                <button type="button" class="btn-guardar" @onclick="() => vw.EditarUsuarioCommand.Execute(null)">Actualizar</button>
+            </div>
+        </div>
+    </div>
+}
+
+@* Modal: Confirmar desactivar *@
+@if (mostrarEliminar)
+{
+    <div class="modal-overlay" @onclick="CerrarTodo">
+        <div class="modal-content modal-confirmar" @onclick:stopPropagation="true">
+            <h3 class="modal-titulo" style="text-align: center; margin-bottom: 10px;">¿Desactivar usuario?</h3>
+            <p class="modal-subtitulo" style="text-align: center;">
+                Se inhabilitará el acceso al sistema para <strong>@usuarioSeleccionado?.Nombre</strong>.
+            </p>
+
+            <div class="modal-actions" style="justify-content: center; gap: 1rem; margin-top: 1.5rem;">
+                <button type="button" class="btn-cancelar" @onclick="CerrarTodo">Cancelar</button>
+                <button type="button" class="btn-eliminar" @onclick="() => vw.DesactivarUsuarioCommand.Execute(usuarioSeleccionado?.Id)">Sí, desactivar</button>
+            </div>
+        </div>
+    </div>
+}
+
+@* MessageModal — SIEMPRE al final para que esté encima en el DOM *@
+<MensajeModal Show="showToast"
+              Message="@toastMessage"
+              IsSuccess="toastSuccess"
+              OnClose="HideToast" />

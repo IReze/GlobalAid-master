@@ -1,0 +1,276 @@
+﻿* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* El fondo ahora se aplicará al contenedor principal para que funcione bien en Blazor */
+.login-container {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: #0F172A;
+    min-height: 100vh;
+    width: 100vw;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    line-height: 1.6;
+    overflow: hidden;
+}
+
+.login-card {
+    background: #1E293B;
+    border: 1px solid #334155;
+    border-radius: 16px;
+    padding: 40px;
+    width: 100%;
+    max-width: 450px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    position: relative;
+    backdrop-filter: blur(20px);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+    .login-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: linear-gradient(90deg, transparent, #38BDF8, transparent);
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+
+    .login-card:hover::before {
+        opacity: 1;
+    }
+
+    .login-card:hover {
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 40px rgba(56, 189, 248, 0.1);
+        transform: translateY(-4px);
+    }
+
+.login-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+    .login-header h1 {
+        color: #F1F5F9;
+        font-size: 2rem;
+        font-weight: 600;
+        margin-bottom: 5px;
+    }
+
+    .login-header p {
+        color: #94A3B8;
+        font-size: 14px;
+    }
+
+.logo {
+    display: block;
+    margin: 0 auto 15px;
+    width: 80px;
+    height: auto;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    display: block;
+    color: #94A3B8;
+    font-size: 14px;
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+
+.input-group input {
+    width: 100%;
+    background: #0F172A;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    padding: 14px 16px;
+    color: #ffffff;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    outline: none;
+}
+
+    .input-group input:focus {
+        border-color: #38BDF8;
+        background: rgba(15, 23, 42, 0.9);
+        box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.1);
+    }
+
+    .input-group input:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+    }
+
+.security-note {
+    text-align: center;
+    margin: 15px 0;
+    font-size: 13px;
+    color: #94A3B8;
+    background: rgba(56, 189, 248, 0.05);
+    padding: 8px;
+    border-radius: 6px;
+    border: 1px solid rgba(56, 189, 248, 0.1);
+}
+
+.status-active {
+    color: #10B981; /* Verde éxito */
+}
+
+.btn-login {
+    width: 100%;
+    background: linear-gradient(135deg, #38BDF8, #818CF8);
+    border: none;
+    border-radius: 8px;
+    padding: 16px 32px;
+    color: #0F172A;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+    .btn-login:hover:not(:disabled) {
+        filter: brightness(1.1);
+        transform: scale(1.02);
+        box-shadow: 0 10px 20px rgba(56, 189, 248, 0.2);
+    }
+
+    .btn-login:disabled {
+        opacity: 0.7;
+        cursor: not-allowed;
+        transform: none;
+    }
+
+.forgot-password {
+    text-align: center;
+    margin-top: 20px;
+}
+
+    .forgot-password a {
+        color: #94A3B8;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 500;
+        transition: color 0.3s ease;
+    }
+
+        .forgot-password a:hover {
+            color: #38BDF8;
+        }
+
+.form-footer {
+    margin-top: 30px;
+    text-align: center;
+    border-top: 1px solid #334155;
+    padding-top: 15px;
+}
+
+    .form-footer small {
+        color: #64748B;
+        font-size: 12px;
+    }
+
+/* =========================================
+   ESTILOS DE BLINDAJE Y SEGURIDAD (NUEVOS)
+   ========================================= */
+
+.security-shield {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    transition: all 0.3s ease;
+}
+
+.shield-normal {
+    color: #10B981; /* Verde de sistema normal */
+    filter: drop-shadow(0 0 5px rgba(16, 185, 129, 0.3));
+}
+
+.shield-danger {
+    color: #EF4444; /* Rojo de alerta */
+    filter: drop-shadow(0 0 12px rgba(239, 68, 68, 0.6));
+}
+
+.security-alert {
+    background: rgba(239, 68, 68, 0.1);
+    border-left: 4px solid #EF4444;
+    color: #FCA5A5;
+    padding: 12px 15px;
+    margin: 15px 0;
+    font-size: 0.85rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-radius: 4px;
+    line-height: 1.4;
+}
+
+.alert-icon {
+    font-size: 1.2rem;
+    color: #EF4444;
+}
+
+/* Animación de carga para el botón */
+.btn-loading {
+    background: #475569 !important; /* Gris durante la carga */
+    color: #F1F5F9;
+}
+
+.spinner {
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-bottom-color: #ffffff;
+    border-radius: 50%;
+    display: inline-block;
+    animation: rotation 1s linear infinite;
+}
+
+/* Animación de sacudida para cuando hay error */
+.animate-shake {
+    animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) both;
+}
+
+@keyframes rotation {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes shake {
+    10%, 90% {
+        transform: translate3d(-1px, 0, 0);
+    }
+
+    20%, 80% {
+        transform: translate3d(2px, 0, 0);
+    }
+
+    30%, 50%, 70% {
+        transform: translate3d(-4px, 0, 0);
+    }
+
+    40%, 60% {
+        transform: translate3d(4px, 0, 0);
+    }
+}

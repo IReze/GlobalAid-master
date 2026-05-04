@@ -1,0 +1,57 @@
+﻿<header class="header">
+    <div class="logo-header">
+        <img src="images/logo-global.png" alt="logo" />
+        <h1>Global Aid</h1>
+    </div>
+
+    <div class="nav-menu">
+        <div class="nav-links">
+            
+            <button class="btn-home" @onclick="()=> Nav.NavigateToHomeCommand.Execute()" title="Ir al Inicio">
+                <svg viewBox="0 0 24 24" class="nav-icon-header">
+                    <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z" />
+                </svg>
+            </button>
+
+            <div class="user-profile-container">
+                <div class="user-avatar">D</div>
+                <div class="user-details">
+                    <span class="user-name">Daniel Rivera</span>
+                    <span class="user-role">Admin</span>
+                </div>
+            </div>
+
+            <button class="btn-sesion">
+                Cerrar Sesión
+            </button>
+
+        </div>
+    </div>
+</header>
+
+<nav class="bottom-nav">
+    <a href="/" class="nav-item active">
+        <svg viewBox="0 0 24 24" class="nav-icon">
+            <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z" />
+        </svg>
+        <span>Inicio</span>
+    </a>
+
+    <a href="/emergencias" class="nav-item">
+        <svg viewBox="0 0 24 24" class="nav-icon">
+            <path d="M12 2L1 21h22L12 2zm1 16h-2v-2h2v2zm0-4h-2v-5h2v5z" />
+        </svg>
+        <span>Emergencias</span>
+    </a>
+
+    <a href="/usuarios" class="nav-item">
+        <svg viewBox="0 0 24 24" class="nav-icon">
+            <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z" />
+        </svg>
+        <span>Usuarios</span>
+    </a>
+</nav>
+
+@code{
+    NavViewModel Nav = new NavViewModel();
+}

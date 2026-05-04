@@ -1,0 +1,83 @@
+body {
+    /* Fondo principal profundo */
+    background-color: #0F172A;
+    /* Si aún quieres el efecto de desenfoque sobre algo detrás, mantenlo, 
+       pero el color base debe ser oscuro */
+    background-image: radial-gradient(circle at top right, #1E293B, #0F172A);
+    color: #F1F5F9;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    font-family: 'Inter', sans-serif; /* Recomendado para este estilo */
+}
+
+.container {
+    /* Color de Superficie */
+    background-color: #1E293B;
+    color: #F1F5F9;
+    padding: 32px;
+    /* Bordes redondeados más modernos (12px - 16px) */
+    border-radius: 16px;
+    width: 400px;
+    /* Sombra profunda y borde sutil */
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+    border: 1px solid #334155;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    justify-content: center;
+    align-items: center;
+}
+
+.formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 100%; /* Asegura que ocupe el ancho del contenedor */
+}
+
+    .formulario label {
+        font-size: 0.9rem;
+        color: #94A3B8; /* Gris azulado para etiquetas */
+        margin-bottom: -5px;
+    }
+
+    .formulario input {
+        padding: 12px;
+        /* Fondo oscuro para los inputs */
+        background-color: #0F172A;
+        border: 1px solid #334155;
+        border-radius: 8px;
+        color: #F1F5F9;
+        outline: none;
+        transition: border-color 0.2s;
+    }
+
+        /* Efecto al hacer clic en el input */
+        .formulario input:focus {
+            border-color: #38BDF8; /* Color de marca */
+        }
+
+.btn-continuar {
+    width: 100%;
+    margin-top: 10px;
+    /* Color de marca: Azul Cielo */
+    background-color: #38BDF8;
+    color: #0F172A; /* Texto oscuro para contraste */
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+    .btn-continuar:hover {
+        background-color: #7DD3FC; /* Un azul más claro al pasar el mouse */
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(56, 189, 248, 0.3);
+    }

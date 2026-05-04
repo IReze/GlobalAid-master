@@ -1,0 +1,170 @@
+/* Estilos para el componente MessageModal */
+
+/* Toast fijo arriba de todo */
+.mensaje-modal {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 99999; /* más alto que cualquier modal */
+    background: #fff;
+    border-radius: 8px;
+    padding: 12px 18px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+
+.message-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(30, 41, 59, 0.65);
+    backdrop-filter: blur(6px);
+    z-index: 9999;
+    animation: modalFadeIn 0.3s ease-out;
+}
+
+/* === FIX: Se cambia a posicionamiento absoluto para un centrado más robusto === */
+.message-modal-container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    /* La animación ahora se combina con la transformación de centrado */
+    animation: modalPopIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    transform: translate(-50%, -50%); /* Centrado preciso */
+
+    background: #fff;
+    border-radius: 20px;
+    width: 420px;
+    max-width: 92vw;
+    box-shadow: 0 12px 48px 0 rgba(0,0,0,0.38);
+    text-align: center;
+    padding-top: 45px; /* Espacio para el ícono que sobresale */
+}
+
+.message-modal-content {
+    padding: 20px 30px 30px;
+}
+
+.message-modal-icon-wrapper {
+    position: absolute;
+    top: -45px; /* Mueve el ícono hacia arriba para que sobresalga */
+    left: 50%;
+    transform: translateX(-50%); /* Centra el ícono horizontalmente */
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: white;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.message-icon {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.message-modal-icon-wrapper.success .message-icon {
+    background: linear-gradient(135deg, #10b981, #6ee7b7);
+    color: white;
+}
+
+.message-modal-icon-wrapper.error .message-icon {
+    background: linear-gradient(135deg, #dc2626, #f87171);
+    color: white;
+}
+
+.icon-svg {
+    width: 38px;
+    height: 38px;
+    stroke-width: 3;
+}
+
+.message-title {
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin: 15px 0 10px;
+}
+
+.success-text {
+    color: #059669;
+}
+
+.error-text {
+    color: #dc2626;
+}
+
+.message-body {
+    font-size: 1rem;
+    color: #4b5563;
+    line-height: 1.6;
+    margin-bottom: 30px;
+    white-space: pre-line; /* Respeta saltos de línea en el mensaje */
+}
+
+.message-modal-actions {
+    display: flex;
+    justify-content: center;
+}
+
+.modal-action-btn {
+    width: 100%;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    color: white;
+}
+
+    .modal-action-btn.success-btn {
+        background: linear-gradient(135deg, #059669, #10b981);
+        box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+    }
+
+        .modal-action-btn.success-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
+        }
+
+    .modal-action-btn.error-btn {
+        background: linear-gradient(135deg, #dc2626, #ef4444);
+        box-shadow: 0 4px 15px rgba(220, 38, 38, 0.3);
+    }
+
+        .modal-action-btn.error-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(220, 38, 38, 0.4);
+        }
+
+/* Animaciones */
+@keyframes modalFadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* === ANIMACIÓN CORREGIDA para trabajar con la nueva posición === */
+@keyframes modalPopIn {
+    0% {
+        transform: translate(-50%, -50%) scale(0.9);
+        opacity: 0;
+    }
+
+    100% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+    }
+}

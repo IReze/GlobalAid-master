@@ -1,0 +1,41 @@
+﻿@page "/FormularioDesastres"
+@using GlobalAid.Shared.Components
+
+<Navbar/>
+
+<body>
+    <div class="container">
+        <div class="titulo">
+            <h3>Formulario Desastres</h3>
+
+            <div class="formulario">
+                <label for="desatre">Tipo de Desastre</label>
+                <select class="desastre" required>
+                    <option></option>
+                </select>
+
+                <label for="intensidad">Intensidad</label>
+                <select class="nivel">
+                    <option></option>
+                </select>
+
+                <label for="ciudad">Ciudad</label>
+                <input type="text" name="ciudad" placeholder="Ej. Tuxtla Gutierrez" required />
+
+                <label for="cp">Código Postal</label>
+                <input type="text" name="cp" pattern="[0-9]{5}" maxlength="5" required placeholder="Ej. 12345" />
+
+                <label for="direccion">Direccion</label>
+                <textarea type="text" name="direccion" rows="3" cols="50" required />
+            </div>
+
+            <div class="btn">
+                <button class="btn-continuar">
+                    Continuar
+                </button>
+            </div>
+        </div>
+    </div>
+</body>
+
+

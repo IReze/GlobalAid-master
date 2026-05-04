@@ -1,0 +1,295 @@
+/* ===================================
+   PÁGINA HOME - GLOBAL AID
+   Sigue el mismo sistema de diseño
+   que la página de Administración
+=================================== */
+
+/* CONTENEDOR PRINCIPAL */
+.home-page {
+    background-color: #0F172A;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 2rem 1rem 3rem;
+    gap: 2rem;
+}
+
+/* ========================
+   HERO / BIENVENIDA
+======================== */
+.home-hero {
+    background-color: #1E293B;
+    border: 1px solid #334155;
+    border-radius: 24px;
+    padding: 2.5rem 2rem;
+    width: 100%;
+    max-width: 1100px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    position: relative;
+    overflow: hidden;
+}
+
+    /* Línea decorativa de acento arriba */
+    .home-hero::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: linear-gradient(90deg, #38BDF8, #0EA5E9, transparent);
+        border-radius: 24px 24px 0 0;
+    }
+
+/* Badge "Sistema Activo" */
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background-color: rgba(56, 189, 248, 0.1);
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    color: #38BDF8;
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 100px;
+    width: fit-content;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.badge-dot {
+    width: 7px;
+    height: 7px;
+    background-color: #38BDF8;
+    border-radius: 50%;
+    animation: pulso 1.8s ease-in-out infinite;
+}
+
+@keyframes pulso {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 0.4;
+        transform: scale(0.7);
+    }
+}
+
+/* Título hero */
+.hero-titulo {
+    color: #F1F5F9;
+    font-family: 'Inter', sans-serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin: 0;
+    line-height: 1.2;
+}
+
+.hero-marca {
+    color: #38BDF8;
+}
+
+/* Párrafo subtítulo */
+.hero-parrafo {
+    color: #94A3B8;
+    font-size: 1rem;
+    margin: 0;
+    max-width: 560px;
+    line-height: 1.6;
+}
+
+/* Chips de info del usuario */
+.hero-info {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 0.5rem;
+}
+
+.info-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background-color: #0F172A;
+    border: 1px solid #334155;
+    color: #CBD5E1;
+    font-size: 0.82rem;
+    padding: 5px 14px;
+    border-radius: 100px;
+}
+
+/* ========================
+   GRID DE MÓDULOS
+======================== */
+.modules-grid {
+    width: 100%;
+    max-width: 1100px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+}
+
+/* TARJETA BASE */
+.module-card {
+    background-color: #1E293B;
+    border: 1px solid #334155;
+    border-radius: 20px;
+    padding: 1.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    cursor: default;
+}
+
+    .module-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 14px 35px rgba(0, 0, 0, 0.4);
+    }
+
+/* Icono de la tarjeta */
+.card-icon-wrap {
+    width: 54px;
+    height: 54px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+/* Colores por módulo */
+.card-usuarios:hover {
+    border-color: rgba(56, 189, 248, 0.4);
+}
+
+.card-desastres:hover {
+    border-color: rgba(248, 113, 113, 0.4);
+}
+
+.card-sync:hover {
+    border-color: rgba(52, 211, 153, 0.4);
+}
+
+.card-config:hover {
+    border-color: rgba(167, 139, 250, 0.4);
+}
+
+.icon-usuarios {
+    background-color: rgba(56, 189, 248, 0.12);
+    color: #38BDF8;
+}
+
+.icon-desastres {
+    background-color: rgba(248, 113, 113, 0.12);
+    color: #F87171;
+}
+
+.icon-sync {
+    background-color: rgba(52, 211, 153, 0.12);
+    color: #34D399;
+}
+
+.icon-config {
+    background-color: rgba(167, 139, 250, 0.12);
+    color: #A78BFA;
+}
+
+/* Texto de la tarjeta */
+.card-info {
+    flex: 1;
+}
+
+.card-titulo {
+    color: #F1F5F9;
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin: 0 0 0.35rem;
+}
+
+.card-desc {
+    color: #64748B;
+    font-size: 0.88rem;
+    margin: 0;
+    line-height: 1.5;
+}
+
+/* Footer de la tarjeta con botón */
+.card-footer {
+    border-top: 1px solid #334155;
+    padding-top: 1rem;
+}
+
+.card-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+    color: #94A3B8;
+    transition: color 0.2s ease, gap 0.2s ease;
+}
+
+    .card-btn:hover {
+        color: #F1F5F9;
+        gap: 10px;
+    }
+
+/* Color del botón por módulo al hover del card */
+.card-usuarios:hover .card-btn {
+    color: #38BDF8;
+}
+
+.card-desastres:hover .card-btn {
+    color: #F87171;
+}
+
+.card-sync:hover .card-btn {
+    color: #34D399;
+}
+
+.card-config:hover .card-btn {
+    color: #A78BFA;
+}
+
+/* ========================
+   FOOTER INTERNO
+======================== */
+.home-footer {
+    color: #334155;
+    font-size: 0.8rem;
+    text-align: center;
+    padding-top: 1rem;
+}
+
+/* ========================
+   RESPONSIVE - MÓVIL
+======================== */
+@media (max-width: 768px) {
+    .home-page {
+        padding: 1rem 0.75rem 80px;
+    }
+
+    .hero-titulo {
+        font-size: 1.7rem;
+    }
+
+    .modules-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .home-hero {
+        padding: 1.75rem 1.25rem;
+    }
+}

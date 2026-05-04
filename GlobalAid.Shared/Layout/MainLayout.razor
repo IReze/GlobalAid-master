@@ -1,0 +1,14 @@
+﻿@inherits LayoutComponentBase
+@inject Microsoft.AspNetCore.Components.NavigationManager NavManager
+@inject GlobalAid.Shared.Interfaces.INavigationService NavService
+<main>
+    @Body
+</main>
+
+@code {
+    protected override void OnInitialized()
+    {
+        // 2. ¡La magia! Le inyectamos la vida a tu servicio global
+        NavService.Inicializar(NavManager);
+    }
+}

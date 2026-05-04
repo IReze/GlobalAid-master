@@ -1,0 +1,166 @@
+﻿@page "/Sincronizacion"
+@using GlobalAid.Shared.Components
+<Navbar />
+
+<div class="sync-page">
+    <header class="card-header">
+        <h1 class="header-titulo">Sincronización de Datos</h1>
+        <p class="header-parrafo">Mantén la información actualizada entre todos los módulos del sistema</p>
+    </header>
+
+    <div class="sync-layout">
+
+        @* ── TARJETAS ESTADO ACTUAL ── *@
+        <div class="sync-card">
+            <div class="sync-card-icon icon-estado">
+            </div>
+            <div>
+                <p class="sync-card-label">Última sincronización</p>
+                <p class="sync-card-value">
+                    @(viewmodel.Estadisticas.FechaUltimaSync.HasValue
+                                        ? viewmodel.Estadisticas.FechaUltimaSync.Value.ToString("dd MMM, hh:mm tt")
+                                        : "Sin registros")
+                </p>
+                <p class="sync-card-meta">
+                    @(viewmodel.Estadisticas.FechaUltimaSync.HasValue
+                                        ? "registro más reciente"
+                                        : "sincronice ahora")
+                </p>
+            </div>
+        </div>
+
+        <div class="sync-card">
+            <div class="sync-card-icon icon-usuario">
+            </div>
+            <div>
+                <p class="sync-card-label">Realizada por</p>
+                <p class="sync-card-value">@viewmodel.Estadisticas.RealizadaPor</p>
+                <p class="sync-card-meta">operador en turno</p>
+            </div>
+        </div>
+
+        <div class="sync-card">
+            <div class="sync-card-icon icon-estatus">
+            </div>
+            <div>
+                <p class="sync-card-label">Estado</p>
+                <p class="sync-card-value">
+                    @(viewmodel.Estadisticas.EstadoUltimaSync ? "Completada" : "Fallida / Pendiente")
+                </p>
+                <p class="sync-card-meta">
+                    @(viewmodel.Estadisticas.EstadoUltimaSync ? "sin errores" : "requiere atención")
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+    @* ── PANEL PRINCIPAL DE SYNC ── *@
+    <div class="sync-main-card">
+        <div class="sync-main-header">
+            <div>
+                <h2 class="sync-main-titulo">Sincronizar ahora</h2>
+                <p class="sync-main-sub">Actualiza todos los registros con los datos más recientes del servidor</p>
+            </div>
+            <div class="sync-indicador sync-ok">
+                <span class="sync-dot"></span>
+                Sistema en línea
+            </div>
+        </div>
+
+        <div class="sync-modulos">
+            <div class="sync-modulo">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16">
+                    <path d="M8.982 1.566a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767zM8 5c.535 0 .954.462.9.995l-.35 3.507a.552.552 0 0 1-1.1 0L7.1 5.995A.905.905 0 0 1 8 5m.002 6a1 1 0 1 1 0 2 1 1 0 0 1 0-2" />
+                </svg>
+                Desastres
+            </div>
+            <span class="sync-modulo-sep">·</span>
+            <div class="sync-modulo">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16">
+                    <path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6m2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0m4 8c0 1-1 1-1 1H3s-1 0-1-1 1-4 6-4 6 3 6 4" />
+                </svg>
+                Víctimas
+            </div>
+            <span class="sync-modulo-sep">·</span>
+            <div class="sync-modulo">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16">
+                    <path d="M1 14s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1zm5-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6" />
+                    <path fill-rule="evenodd" d="M13.5 5a.5.5 0 0 1 .5.5V7h1.5a.5.5 0 0 1 0 1H14v1.5a.5.5 0 0 1-1 0V8h-1.5a.5.5 0 0 1 0-1H13V5.5a.5.5 0 0 1 .5-.5" />
+                </svg>
+                Servicios
+            </div>
+            <span class="sync-modulo-sep">·</span>
+            <div class="sync-modulo">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16">
+                    <path d="M0 2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2h2a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2H2a2 2 0 0 1-2-2zm2-1a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1z" />
+                </svg>
+                Catálogos
+            </div>
+        </div>
+
+        @* ── STATUS TEXT EN TIEMPO REAL ── *@
+        <div style="margin-bottom: 15px; font-weight: 500; color: #3b82f6;">
+            @viewmodel.StatusText
+        </div>
+
+        @* ── BOTÓN CONECTADO AL VIEWMODEL ── *@
+        <button type="button" class="btn-sync" @onclick="() => viewmodel.IniciarSincronizacionCommand.Execute(null)" disabled="@viewmodel.Procesando">
+            @if (viewmodel.Procesando)
+            {
+                <span>Sincronizando...</span>
+            }
+            else
+            {
+                <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" fill="currentColor" viewBox="0 0 16 16">
+                    <path fill-rule="evenodd" d="M8 3a5 5 0 1 0 4.546 2.914.5.5 0 0 1 .908-.417A6 6 0 1 1 8 2z" />
+                    <path d="M8 4.466V.534a.25.25 0 0 1 .41-.192l2.36 1.966c.12.1.12.284 0 .384L8.41 4.658A.25.25 0 0 1 8 4.466" />
+                </svg>
+                <span>Sincronizar ahora</span>
+            }
+        </button>
+    </div>
+
+    @* ── HISTORIAL DINÁMICO ── *@
+    <div class="historial-card">
+        <h2 class="historial-titulo">Historial reciente</h2>
+
+        <div class="historial-lista">
+            @if (viewmodel.Estadisticas.Historial.Count == 0)
+            {
+                <p style="color: gray; font-size: 0.9rem;">No hay registros de sincronización previos.</p>
+            }
+            else
+            {
+                @foreach (var item in viewmodel.Estadisticas.Historial)
+                {
+                    <div class="historial-item">
+                        <div class="historial-icono @(item.Exitosa ? "historial-ok" : "historial-error")">
+                            @if (item.Exitosa)
+                            {
+                                <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" fill="currentColor" viewBox="0 0 16 16"><path d="M10.97 4.97a.75.75 0 0 1 1.07 1.05l-3.99 4.99a.75.75 0 0 1-1.08.02L4.324 8.384a.75.75 0 1 1 1.06-1.06l2.094 2.093 3.473-4.425z" /></svg>
+                            }
+                            else
+                            {
+                                <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" fill="currentColor" viewBox="0 0 16 16"><path d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708" /></svg>
+                            }
+                        </div>
+                        <div class="historial-info">
+                            <span class="historial-fecha">@item.Fecha.ToString("dd MMM, hh:mm tt")</span>
+                            <span class="historial-usuario">@item.Usuario</span>
+                        </div>
+                        <span class="historial-badge @(item.Exitosa ? "badge-ok" : "badge-error")">
+                            @(item.Exitosa ? "Exitosa" : "Con errores")
+                        </span>
+                    </div>
+                }
+            }
+        </div>
+    </div>
+
+</div>
+
+<MensajeModal Show="showToast"
+              Message="@toastMessage"
+              IsSuccess="toastSuccess"
+              OnClose="HideToast" />
